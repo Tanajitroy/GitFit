@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitFit // Interactive Fitness Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Git<span>Fit</span></div>
+        <p>Track hard. Commit often.</p>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="card progress-card">
+            <h2>Today's Progress</h2>
+            <div class="progress-ring-container">
+                <svg class="progress-ring" width="160" height="160">
+                    <circle class="progress-ring__background" stroke="#e0e0e0" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                    <circle class="progress-ring__bar" stroke="#00ff88" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                </svg>
+                <div class="progress-text">
+                    <span id="progress-percentage">0%</span>
+                    <small id="progress-goal">0 / 3 Workouts</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="card timer-card">
+            <h2>Tabata Timer</h2>
+            <div class="timer-display" id="timer-display">00:20</div>
+            <div class="timer-status" id="timer-status">READY</div>
+            <div class="timer-controls">
+                <button id="btn-start" class="btn btn-success">Start</button>
+                <button id="btn-pause" class="btn btn-warning" disabled>Pause</button>
+                <button id="btn-reset" class="btn btn-danger">Reset</button>
+            </div>
+        </section>
+
+        <section class="card log-card">
+            <h2>Log Workout</h2>
+            <form id="workout-form">
+                <div class="form-group">
+                    <label for="workout-type">Exercise Type</label>
+                    <select id="workout-type" required>
+                        <option value="Cardio">🏃‍♂️ Cardio</option>
+                        <option value="Strength">🏋️‍♂️ Strength</option>
+                        <option value="HIIT">⚡ HIIT / Tabata</option>
+                        <option value="Yoga">🧘 Yoga / Flex</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="workout-duration">Duration (minutes)</label>
+                    <input type="number" id="workout-duration" min="1" max="300" placeholder="e.g. 20" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add to Log</button>
+            </form>
+        </section>
+
+        <section class="card history-card">
+            <h2>Activity History</h2>
+            <ul class="workout-list" id="workout-list">
+                </ul>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
